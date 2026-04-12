@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <string.h>
+#include <conio.h>
+#include <graphics.h>
 
 struct TeacherRecord
 {
@@ -10,17 +12,22 @@ struct TeacherRecord
     int salary;
 };
 
-int main()
+void main()
 {
-    int Num_Teacher;
+    int gd = DETECT, gm;
+    int Num_Teacher, i;
+    int max = 0, min = 0;
+    int add_y;
+    char text[200];
+
+    clrscr();
+
     printf("Enter number of Teacher: ");
     scanf("%d", &Num_Teacher);
 
-    struct TeacherRecord T[100]; // fixed size array
+    struct TeacherRecord T[100];
 
-    FILE *fp;
-    int i;
-
+    // Input
     for (i = 0; i < Num_Teacher; i++)
     {
         printf("\nEnter details of Teacher %d\n", i + 1);
@@ -41,6 +48,8 @@ int main()
         scanf("%d", &T[i].salary);
     }
 
+    // File writing
+    FILE *fp;
     fp = fopen("Teacher.txt", "w");
 
     for (i = 0; i < Num_Teacher; i++)
@@ -55,7 +64,91 @@ int main()
 
     fclose(fp);
 
-    printf("\nData saved successfully!\n");
+    // Find max and min salary
+int max=0,min=0;
+    for (i = 1; i < Num_Teacher; i++)
+    {
+        if (T[i].salary > T[max].salary)
+            max = i;
 
-    return 0;
+        if (T[i].salary < T[min].salary)
+            min = i;
+    }
+
+    // Graphics
+    initgraph(&gd, &gm, "C:\\TURBOC3\\BGI");
+
+    // Highest salary
+    rectangle(50, 100, 300, 220);
+    outtextxy(60, 110, "Highest Salary Teacher");
+
+    sprintf(text, "S.N: %d", T[max].SN);
+    outtextxy(60, 130, text);
+
+    sprintf(text, "Name: %s", T[max].name);
+    outtextxy(60, 150, text);
+
+    sprintf(text, "Department: %s", T[max].department);
+    outtextxy(60, 170, text);
+
+    sprintf(text, "Experience: %s", T[max].experience);
+    outtextxy(60, 190, text);
+
+    sprintf(text, "Salary: %d", T[max].salary);
+    outtextxy(60, 210, text);
+
+    // Lowest salary
+    rectangle(350, 100, 600, 220);
+    outtextxy(360, 110, "Lowest Salary Teacher");
+
+    sprintf(text, "S.N: %d", T[min].SN);
+    outtextxy(360, 130, text);
+
+    sprintf(text, "Name: %s", T[min].name);
+    outtextxy(360, 150, text);
+
+    sprintf(text, "Department: %s", T[min].department);
+    outtextxy(360, 170, text);
+
+    sprintf(text, "Experience: %s", T[min].experience);
+    outtextxy(360, 190, text);
+
+    sprintf(text, "Salary: %d", T[min].salary);
+    outtextxy(360, 210, text);
+
+    // Science department teachers
+    rectangle(150, 230, 450, 410);
+    outtextxy(160, 240, "Science Department Teachers");
+
+add_y = 260;
+
+for (i = 0; i < Num_Teacher; i++)
+{
+    if (strcmp(T[i].department, "science") == 0)
+    {
+        sprintf(text, "S.N: %d", T[i].SN);
+        outtextxy(160, add_y, text);
+        add_y += 20;
+
+        sprintf(text, "Name: %s", T[i].name);
+        outtextxy(160, add_y, text);
+        add_y += 20;
+
+        sprintf(text, "Department: %s", T[i].department);
+        outtextxy(160, add_y, text);
+        add_y += 20;
+
+        sprintf(text, "Experience: %s", T[i].experience);
+        outtextxy(160, add_y, text);
+        add_y += 20;
+
+        sprintf(text, "Salary: %d", T[i].salary);
+        outtextxy(160, add_y, text);
+        add_y += 30; // gap between teachers
+    }
+}
+
+    
+    getch();
+    closegraph();
 }
