@@ -65,7 +65,7 @@ void main()
     fclose(fp);
 
     // Find max and min salary
-int max=0,min=0;
+
     for (i = 1; i < Num_Teacher; i++)
     {
         if (T[i].salary > T[max].salary)
